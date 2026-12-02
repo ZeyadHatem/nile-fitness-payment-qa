@@ -18,6 +18,11 @@ on:
 permissions:
   contents: read
 
+# Never run two test runs at the same time against the same sandbox account
+concurrency:
+  group: payment-tests
+  cancel-in-progress: false
+
 # All keys come from GitHub Secrets. They are never written in the code.
 env:
   PAYMOB_API_KEY: ${{ secrets.PAYMOB_API_KEY }}

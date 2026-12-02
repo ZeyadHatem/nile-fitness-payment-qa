@@ -45,14 +45,22 @@ public class CardFlows {
         return waitUntilNotPending(payment.jsonPath().get("id"), 60);
     }
 
-    /** Asks the Inquiry API every 3 seconds until "pending" becomes false. */
+    /**
+     * Asks the Inquiry API every 3 seconds until "pending" becomes false.
+     * Right after 3DS the sandbox sometimes answers HTTP 500 for a few seconds,
+     * so a non-200 answer is treated as "not ready yet" and we ask again.
+     */
     public static Response waitUntilNotPending(Object transactionId, int maxSeconds) {
         Response inquiry = InquiryApi.byTransactionId(transactionId);
-        for (int waited = 0; waited < maxSeconds && inquiry.jsonPath().getBoolean("pending"); waited += 3) {
+        for (int waited = 0; waited < maxSeconds && !isFinal(inquiry); waited += 3) {
             sleep(3);
             inquiry = InquiryApi.byTransactionId(transactionId);
         }
         return inquiry;
+    }
+
+    private static boolean isFinal(Response inquiry) {
+        return inquiry.statusCode() == 200 && !inquiry.jsonPath().getBoolean("pending");
     }
 
     private static void sleep(int seconds) {
