@@ -1,0 +1,15 @@
+# Build output and reports
+target/
+allure-report/
+
+# Local secrets - never commit
+local.properties
+*.local.json
+.env
+.env.*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store

@@ -1,0 +1,14 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Tests that open Chrome (3D Secure page, checkout page). -->
+<suite name="UI">
+    <test name="J5 - Auth and capture">
+        <classes>
+            <class name="com.nilefitness.tests.j5_auth_capture.AuthCaptureTest"/>
+        </classes>
+    </test>
+    <test name="J3 - Subscription lifecycle">
+        <classes>
+            <class name="com.nilefitness.tests.j3_subscriptions.SubscriptionLifecycleTest"/>
+        </classes>
+    </test>
+</suite>

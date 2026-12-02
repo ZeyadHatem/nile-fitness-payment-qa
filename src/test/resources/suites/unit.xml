@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Offline checks of our own helper code. No keys or internet needed. -->
+<suite name="Unit">
+    <test name="HMAC helper">
+        <classes>
+            <class name="com.nilefitness.tests.shared.HmacUtilTest"/>
+        </classes>
+    </test>
+</suite>

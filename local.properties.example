@@ -1,0 +1,12 @@
+# Copy this file to "local.properties" and fill in your TEST mode values.
+# local.properties is in .gitignore, so it never leaves your machine.
+PAYMOB_API_KEY=
+PAYMOB_SECRET_KEY=egy_sk_test_...
+PAYMOB_PUBLIC_KEY=egy_pk_test_...
+PAYMOB_HMAC_SECRET=
+CARD_INTEGRATION_ID=
+MOTO_INTEGRATION_ID=
+AUTH_INTEGRATION_ID=
+WALLET_INTEGRATION_ID=
+KIOSK_INTEGRATION_ID=
+SAVED_CARD_TOKEN=
