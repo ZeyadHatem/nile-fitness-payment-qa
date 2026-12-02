@@ -1,6 +1,7 @@
 package com.nilefitness.tests.shared;
 
 import com.nilefitness.api.InquiryApi;
+import com.nilefitness.api.PaymentApi;
 import com.nilefitness.api.WebhookSiteApi;
 import com.nilefitness.config.Config;
 import com.nilefitness.flows.PaymentFlows;
@@ -76,7 +77,7 @@ public class SharedVerificationTest {
 
     @Test(description = "TC-SH-06 | Verify inquiry by order ID returns the same transaction")
     public void inquiryByOrderIdReturnsSameTransaction() {
-        Object orderId = payment.jsonPath().get("order.id");
+        Object orderId = PaymentApi.orderIdOf(payment);
 
         Response inquiry = InquiryApi.byOrderId(orderId);
 

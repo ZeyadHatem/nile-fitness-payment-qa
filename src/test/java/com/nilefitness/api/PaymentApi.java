@@ -63,6 +63,15 @@ public class PaymentApi extends BaseApi {
         return null;
     }
 
+    /**
+     * The Pay response is "flat": the order ID is in "order".
+     * Callbacks and the Inquiry API nest it as "order.id". This works for both.
+     */
+    public static Object orderIdOf(Response response) {
+        Object nested = response.jsonPath().get("order.id");
+        return nested != null ? nested : response.jsonPath().get("order");
+    }
+
     private static Response pay(Map<String, Object> source, String paymentKey) {
         Map<String, Object> body = new HashMap<>();
         body.put("source", source);

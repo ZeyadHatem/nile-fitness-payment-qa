@@ -54,7 +54,10 @@ public class CheckoutUiTest {
     public void noCardTokenWhenNotTicked() {
         CheckoutFlows.Result result = CheckoutFlows.payOnCheckout(driver, 1000, false);
 
-        List<Object> list = InquiryApi.cardTokensByOrderId(result.orderId).jsonPath().getList("");
-        Assert.assertTrue(list == null || list.isEmpty(), "No card should be saved without the member's consent");
+        Response tokens = InquiryApi.cardTokensByOrderId(result.orderId);
+
+        // Observed: Paymob answers 404 "No card tokens found for this order"
+        Assert.assertEquals(tokens.statusCode(), 404, "No card should be saved without the member's consent");
+        Assert.assertTrue(tokens.asString().contains("No card tokens found"));
     }
 }

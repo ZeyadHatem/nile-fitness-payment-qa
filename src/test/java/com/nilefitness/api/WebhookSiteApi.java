@@ -12,7 +12,7 @@ import java.util.Map;
  * webhook.site plays the role of the gym's server that receives Paymob callbacks.
  *
  * GitHub Actions cannot receive requests from the internet, so each test run:
- * 1. Creates a fresh, empty inbox on webhook.site.
+ * 1. Creates one inbox on webhook.site for the whole run.
  * 2. Sends its URL to Paymob as "notification_url".
  * 3. Reads the callbacks that arrived in the inbox through the webhook.site API.
  */
@@ -20,13 +20,25 @@ public class WebhookSiteApi {
 
     private static final String BASE = "https://webhook.site";
 
-    /** Creates a new inbox and returns its ID (uuid). */
-    public static String createInbox() {
-        Response response = RestAssured.given()
-                .baseUri(BASE)
-                .accept(ContentType.JSON)
-                .post("/token");
-        return response.jsonPath().getString("uuid");
+    private static String sharedInbox;
+
+    /**
+     * Returns the inbox for this test run. It is created once and reused by all tests,
+     * which is safe because every test looks for its own transaction ID.
+     * (Creating many inboxes quickly can hit webhook.site's free limits.)
+     */
+    public static synchronized String createInbox() {
+        if (sharedInbox == null) {
+            Response response = RestAssured.given()
+                    .baseUri(BASE)
+                    .accept(ContentType.JSON)
+                    .post("/token");
+            sharedInbox = response.jsonPath().getString("uuid");
+            if (sharedInbox == null) {
+                throw new IllegalStateException("webhook.site did not create an inbox. Status: " + response.statusCode());
+            }
+        }
+        return sharedInbox;
     }
 
     /** The URL that Paymob should call. */
@@ -87,7 +99,8 @@ public class WebhookSiteApi {
                 .accept(ContentType.JSON)
                 .queryParam("sorting", "newest")
                 .get("/token/" + inboxId + "/requests");
-        return response.jsonPath().getList("data");
+        List<Map<String, Object>> data = response.statusCode() == 200 ? response.jsonPath().getList("data") : null;
+        return data != null ? data : List.of();
     }
 
     @SuppressWarnings("unchecked")
