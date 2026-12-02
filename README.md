@@ -23,7 +23,7 @@ running automatically on GitHub Actions every day.
 
 https://github.com/user-attachments/assets/b51095fa-82fb-4ec7-9900-40ad6777b7c5
 
-*Click the image to watch how the project works: journeys, HMAC verification, API and UI tests, security tests, CI and results.*
+*5:37 · How the project works: journeys, HMAC verification, API and UI tests, security tests, CI and results.*
 
 ## Latest results
 
@@ -121,7 +121,7 @@ mvn test -Dsuite=ui -Dheadless=false   # browser tests (the 3DS page refuses hea
 
 ## Documents
 
-- [Walkthrough video (5:37)](https://github.com/user-attachments/assets/b51095fa-82fb-4ec7-9900-40ad6777b7c5)
+- [Walkthrough video (5:37)](#walkthrough-video)
 
 - [Test strategy](docs/test-strategy.md)
 - [Requirements and traceability](docs/requirements.md)
