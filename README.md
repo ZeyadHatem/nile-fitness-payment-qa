@@ -21,7 +21,7 @@ running automatically on GitHub Actions every day.
 
 ## Walkthrough video
 
-https://github.com/user-attachments/assets/dbc7d39e-9a40-4f1f-b4bf-607473911209
+https://github.com/user-attachments/assets/3b982774-743c-44aa-afda-fc8771f5b3ef
 
 *5:37 · How the project works: journeys, HMAC verification, API and UI tests, security tests, CI and results.*
 
