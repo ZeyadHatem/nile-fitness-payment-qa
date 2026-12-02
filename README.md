@@ -43,7 +43,7 @@ Every journey ends in the **shared verification layer**:
        └──────────── read callback + Inquiry API ◄── verify HMAC and status
 ```
 
-- Each run creates a **fresh webhook.site inbox** and passes it as `notification_url`, so callbacks can be checked from CI.
+- Each run creates **one webhook.site inbox** and passes it as `notification_url`, so callbacks can be checked from CI.
 - Refund, void and saved-card tests create their own **fresh MOTO payment** in seconds, so tests never depend on each other.
 - Card payments go through the real **Unified Checkout** page and the **3D Secure** step in Chrome (on a virtual screen in CI).
 - At the start of every run, a one-time setup **saves a test card** through the checkout page, so MOTO, refund and security tests never depend on old data.
