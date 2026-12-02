@@ -55,7 +55,7 @@ public class ReportFilter implements Filter {
         addIfPresent(secrets, Config.getOptional("PAYMOB_API_KEY"));
         addIfPresent(secrets, Config.getOptional("PAYMOB_SECRET_KEY"));
         addIfPresent(secrets, Config.getOptional("PAYMOB_HMAC_SECRET"));
-        addIfPresent(secrets, Config.getOptional("SAVED_CARD_TOKEN"));
+        addIfPresent(secrets, Config.savedCardToken());
         addIfPresent(secrets, AuthApi.currentTokenOrNull());
         return secrets;
     }

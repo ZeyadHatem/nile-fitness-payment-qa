@@ -56,8 +56,8 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - name: Run API tests
-        run: mvn -B test -Dsuite=api
+      - name: Run API tests (setup saves a test card in Chrome on a virtual screen)
+        run: xvfb-run -a mvn -B test -Dsuite=api -Dheadless=false
       - name: Make sure no secret is in the results
         id: secret_check
         if: always()

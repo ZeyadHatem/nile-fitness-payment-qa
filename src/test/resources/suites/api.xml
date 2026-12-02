@@ -1,5 +1,5 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<!-- Tests that need no browser. These run on GitHub Actions every day. -->
+<!-- API tests. Only the one-time setup (saving a test card) opens a browser. -->
 <suite name="API">
     <!-- Cases where the sandbox differs from the docs. Run on demand, not daily. -->
     <groups>
@@ -7,6 +7,11 @@
             <exclude name="known-deviation"/>
         </run>
     </groups>
+    <test name="Setup">
+        <classes>
+            <class name="com.nilefitness.tests.setup.SavedCardSetup"/>
+        </classes>
+    </test>
     <test name="Shared verification layer">
         <classes>
             <class name="com.nilefitness.tests.shared.HmacUtilTest"/>

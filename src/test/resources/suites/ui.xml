@@ -9,7 +9,7 @@
     </groups>
     <test name="J1 - Checkout page">
         <classes>
-            <class name="com.nilefitness.tests.j1_checkout.CheckoutPageExploreTest"/>
+            <class name="com.nilefitness.tests.j1_checkout.CheckoutUiTest"/>
         </classes>
     </test>
     <test name="J5 - Auth and capture">

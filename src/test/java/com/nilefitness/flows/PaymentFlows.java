@@ -51,7 +51,7 @@ public class PaymentFlows {
     public static String requireSavedCardToken() {
         String token = Config.savedCardToken();
         if (token == null) {
-            throw new SkipException("SAVED_CARD_TOKEN is not set. Run the J4 save-card UI test first.");
+            throw new SkipException("No saved card token: SAVED_CARD_TOKEN is not set and SavedCardSetup could not save a card.");
         }
         return token;
     }

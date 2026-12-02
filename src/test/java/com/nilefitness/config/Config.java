@@ -32,8 +32,20 @@ public class Config {
     public static int walletIntegrationId() { return getInt("WALLET_INTEGRATION_ID"); }
     public static int kioskIntegrationId()  { return getInt("KIOSK_INTEGRATION_ID"); }
 
-    /** A card token saved from a real 3DS payment. Needed for MOTO payments. Optional. */
-    public static String savedCardToken() { return getOptional("SAVED_CARD_TOKEN"); }
+    /**
+     * A card token saved from a real 3DS payment. Needed for MOTO payments.
+     * If it is not configured, SavedCardSetup saves a new card at the start of the run.
+     */
+    private static String savedCardTokenFromThisRun;
+
+    public static String savedCardToken() {
+        String configured = getOptional("SAVED_CARD_TOKEN");
+        return configured != null ? configured : savedCardTokenFromThisRun;
+    }
+
+    public static void useSavedCardToken(String token) {
+        savedCardTokenFromThisRun = token;
+    }
 
     public static String get(String name) {
         String value = getOptional(name);
