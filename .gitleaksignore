@@ -1,2 +1,2 @@
-# False positive: an empty placeholder in the example config of the first commit (no real key)
-b44464af81a7a18cad43a49d840b91fb887600d4:local.properties.example:generic-api-key:3
+# False positive: placeholders in the example config of the first commit (no real key)
+284c57f85d0c27be4cc65de00aa5bbff737d7cb8:local.properties.example:generic-api-key:3
