@@ -1,6 +1,12 @@
-# Nile Fitness – Payment QA
+# Nile Fitness – Payment QA · Test Automation
 
 ![Payment tests](https://github.com/ZeyadHatem/nile-fitness-payment-qa/actions/workflows/tests.yml/badge.svg)
+![Java](https://img.shields.io/badge/Java_21-ED8B00?logo=openjdk&logoColor=white)
+![REST Assured](https://img.shields.io/badge/REST_Assured-5A9E3B)
+![Selenium](https://img.shields.io/badge/Selenium-43B02A?logo=selenium&logoColor=white)
+![TestNG](https://img.shields.io/badge/TestNG-FF6F00)
+![Allure](https://img.shields.io/badge/Allure_Report-7B42BC)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
 
 End-to-end quality assurance of a **Paymob Egypt** payment integration for **Nile Fitness**, a fictional gym.
 Before the gym goes live, this project checks that every way it takes money works correctly and safely:
@@ -12,6 +18,12 @@ running automatically on GitHub Actions every day.
 > No real money and no real cards are used. Not affiliated with Paymob.
 
 ---
+
+## Walkthrough video
+
+[![Watch the 4-minute walkthrough](docs/media/walkthrough-poster.jpg)](docs/media/walkthrough.mp4)
+
+*Click the image to watch how the project works: journeys, HMAC verification, API and UI tests, security tests, CI and results.*
 
 ## Latest results
 
@@ -108,6 +120,8 @@ mvn test -Dsuite=ui -Dheadless=false   # browser tests (the 3DS page refuses hea
 - Gitleaks scans the code and the full git history on every run.
 
 ## Documents
+
+- [Walkthrough video](docs/media/walkthrough.mp4)
 
 - [Test strategy](docs/test-strategy.md)
 - [Requirements and traceability](docs/requirements.md)
