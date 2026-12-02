@@ -21,7 +21,7 @@ running automatically on GitHub Actions every day.
 
 ## Walkthrough video
 
-[![Watch the 4-minute walkthrough](docs/media/walkthrough-poster.jpg)](docs/media/walkthrough.mp4)
+[![Watch the walkthrough (4:35)](docs/media/walkthrough-poster.jpg)](docs/media/walkthrough.mp4)
 
 *Click the image to watch how the project works: journeys, HMAC verification, API and UI tests, security tests, CI and results.*
 
