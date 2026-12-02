@@ -1,0 +1,2 @@
+# False positive: an empty placeholder in the example config of the first commit (no real key)
+b44464af81a7a18cad43a49d840b91fb887600d4:local.properties.example:generic-api-key:3
