@@ -1,10 +1,11 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <!-- API tests. Only the one-time setup (saving a test card) opens a browser. -->
 <suite name="API">
-    <!-- Cases where the sandbox differs from the docs. Run on demand, not daily. -->
+    <!-- Not in the daily run: cases where the sandbox differs from the docs, and cases checked by hand. -->
     <groups>
         <run>
             <exclude name="known-deviation"/>
+            <exclude name="manual-check"/>
         </run>
     </groups>
     <test name="Setup">

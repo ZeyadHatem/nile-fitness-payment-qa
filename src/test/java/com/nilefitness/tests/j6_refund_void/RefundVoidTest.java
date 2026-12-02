@@ -111,7 +111,13 @@ public class RefundVoidTest {
         Checks.assertMoneyActionRefused(voided, "Void is for the full amount, part was already refunded");
     }
 
-    @Test(description = "TC-J6-10 | Verify the refund callback is authentic and linked to the payment")
+    /**
+     * Observed in cycle 3: the refund callback is not sent to the intention's notification_url.
+     * It goes to the callback URL configured on the integration in the dashboard, which CI cannot read.
+     * So this case is checked manually and kept out of the daily run (group "manual-check").
+     */
+    @Test(groups = "manual-check",
+            description = "TC-J6-10 | Verify the refund callback is authentic and linked to the payment")
     public void refundCallbackIsAuthentic() {
         String inbox = WebhookSiteApi.createInbox();
         Response payment = PaymentFlows.newMotoPayment(PAID, WebhookSiteApi.inboxUrl(inbox));

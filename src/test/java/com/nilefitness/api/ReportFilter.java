@@ -42,12 +42,17 @@ public class ReportFilter implements Filter {
         return response;
     }
 
-    /** Replaces every known secret in the text with *****. */
+    /**
+     * Replaces every known secret in the text with *****.
+     * It also hides the values of fields that always hold a token,
+     * for example the new auth token in the response of /api/auth/tokens.
+     */
     public static String mask(String text) {
         for (String secret : secretsToHide()) {
             text = text.replace(secret, MASK);
         }
-        return text;
+        return text.replaceAll("\"(token|auth_token|api_key|key|hmac)\"(\\s*):(\\s*)\"[^\"]*\"",
+                "\"$1\"$2:$3\"" + MASK + "\"");
     }
 
     private static List<String> secretsToHide() {

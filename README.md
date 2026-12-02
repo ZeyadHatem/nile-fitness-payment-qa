@@ -13,6 +13,11 @@ running automatically on GitHub Actions every day.
 
 ---
 
+## Latest results
+
+**96 automated test cases, all passing** on the daily GitHub Actions run (API and UI jobs in parallel, about 6 minutes).
+Details, the four test cycles and observed behaviours are in the [test summary report](docs/test-summary-report.md).
+
 ## The six payment journeys
 
 | ID | Story | Paymob product | How it is tested |
@@ -33,14 +38,15 @@ Every journey ends in the **shared verification layer**:
 ```
  GitHub Actions ──► Paymob Test mode APIs ──► callback ──► webhook.site inbox
        │                    ▲                                    │
-       │                    │ 3DS page (Selenium, headless)      │
+       │                    │ checkout + 3DS (Selenium, Chrome)  │
        │                    │                                    ▼
        └──────────── read callback + Inquiry API ◄── verify HMAC and status
 ```
 
 - Each run creates a **fresh webhook.site inbox** and passes it as `notification_url`, so callbacks can be checked from CI.
 - Refund, void and saved-card tests create their own **fresh MOTO payment** in seconds, so tests never depend on each other.
-- Auth/Capture and the first subscription payment go through the **3D Secure emulator page** in headless Chrome.
+- Card payments go through the real **Unified Checkout** page and the **3D Secure** step in Chrome (on a virtual screen in CI).
+- At the start of every run, a one-time setup **saves a test card** through the checkout page, so MOTO, refund and security tests never depend on old data.
 
 ## Tech stack
 
@@ -49,7 +55,7 @@ Every journey ends in the **shared verification layer**:
 | Language / build | Java 21, Maven |
 | Test runner | TestNG (data providers, priorities, suites) |
 | API testing | REST Assured |
-| UI testing | Selenium WebDriver 4 (Page Object Model) |
+| UI testing | Selenium WebDriver 4, Page Object Model (Checkout page, 3DS page) |
 | Reporting | Allure (every request and response attached, secrets masked) |
 | CI | GitHub Actions: on push, on demand, and daily |
 | Security in CI | Gitleaks secret scan + a check that blocks any report containing a key |
@@ -72,10 +78,10 @@ src/test/java/com/nilefitness/
 ├── config/      Config.java          → reads keys from env vars or local.properties
 ├── api/         one class per Paymob API (Intention, Payment, Refund/Void/Capture, Inquiry, Links, Subscriptions)
 ├── flows/       reusable recipes, e.g. "new paid MOTO transaction", "pay with test card and pass 3DS"
-├── ui/          Browser helper + page objects (3DS page)
+├── ui/          Browser helper + page objects (CheckoutPage, ThreeDsPage)
 ├── utils/       HmacUtil (signature rules from the docs), Checks (common assertions)
 ├── data/        test data: gym member, items, public test cards
-└── tests/       shared/  j1_checkout/  j2_payment_links/  j3_subscriptions/
+└── tests/       setup/  shared/  j1_checkout/  j2_payment_links/  j3_subscriptions/
                  j4_saved_card/  j5_auth_capture/  j6_refund_void/  security/
 docs/            test strategy, requirements & traceability, test summary report
 ```
@@ -88,8 +94,8 @@ docs/            test strategy, requirements & traceability, test summary report
 
 ```bash
 mvn test -Dsuite=unit   # offline checks of the HMAC helper, no keys needed
-mvn test -Dsuite=api    # API tests
-mvn test -Dsuite=ui     # browser tests (add -Dheadless=false to watch Chrome)
+mvn test -Dsuite=api -Dheadless=false  # API tests (setup saves a test card in Chrome first)
+mvn test -Dsuite=ui -Dheadless=false   # browser tests (the 3DS page refuses headless Chrome)
 ```
 
 3. Open the report: `allure serve target/allure-results`
