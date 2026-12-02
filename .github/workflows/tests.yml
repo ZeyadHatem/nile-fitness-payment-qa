@@ -83,8 +83,8 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - name: Run UI tests (headless Chrome)
-        run: mvn -B test -Dsuite=ui
+      - name: Run UI tests (Chrome on a virtual screen)
+        run: xvfb-run -a mvn -B test -Dsuite=ui -Dheadless=false
       - name: Make sure no secret is in the results
         id: secret_check
         if: always()

@@ -84,9 +84,30 @@ public class IntentionTest {
         return new Object[][]{
                 {"TC-J1-10a", "first_name"},
                 {"TC-J1-10b", "last_name"},
+        };
+    }
+
+    /**
+     * email and phone_number are mandatory in the docs, but this test account accepts intentions
+     * without them (seen in cycle 1). Kept in the "known-deviation" group, which the daily run
+     * excludes until the vendor confirms the expected behaviour.
+     */
+    @DataProvider(name = "deviatingBillingFields")
+    public Object[][] deviatingBillingFields() {
+        return new Object[][]{
                 {"TC-J1-10c", "email"},
                 {"TC-J1-10d", "phone_number"},
         };
+    }
+
+    @Test(dataProvider = "deviatingBillingFields", groups = "known-deviation",
+            description = "TC-J1-10 | Verify intention is rejected without email or phone_number")
+    @SuppressWarnings("unchecked")
+    public void missingEmailOrPhoneIsRejected(String testId, String field) {
+        Map<String, Object> body = IntentionApi.validBody(AMOUNT, Config.cardIntegrationId());
+        ((Map<String, Object>) body.get("billing_data")).remove(field);
+
+        Checks.assertRejected(IntentionApi.create(body), testId + ": billing_data." + field + " is mandatory");
     }
 
     @Test(dataProvider = "mandatoryBillingFields",

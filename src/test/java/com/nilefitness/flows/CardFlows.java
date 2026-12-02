@@ -36,6 +36,10 @@ public class CardFlows {
             throw new IllegalStateException("No 3DS page in the pay response: " + payment.asString());
         }
 
+        // Diagnosis: what does the 3DS page answer to a plain HTTP request (no browser)?
+        int plainStatus = io.restassured.RestAssured.given().redirects().follow(false).get(threeDsUrl).statusCode();
+        System.out.println("3DS page plain HTTP status: " + plainStatus);
+
         try {
             new ThreeDsPage(driver).open(threeDsUrl).approve();
         } finally {

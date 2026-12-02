@@ -30,6 +30,10 @@ public class Browser {
         }
         options.addArguments("--window-size=" + width + "," + height);
         options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
+        // Keep the browser console, so failures show JavaScript and network errors
+        org.openqa.selenium.logging.LoggingPreferences logs = new org.openqa.selenium.logging.LoggingPreferences();
+        logs.enable(org.openqa.selenium.logging.LogType.BROWSER, java.util.logging.Level.ALL);
+        options.setCapability("goog:loggingPrefs", logs);
         return new ChromeDriver(options);
     }
 
@@ -49,10 +53,16 @@ public class Browser {
             Allure.addAttachment(name + " - screenshot", "image/png", new ByteArrayInputStream(png), "png");
             Allure.addAttachment(name + " - page", "text/html", html, "html");
 
+            StringBuilder console = new StringBuilder();
+            driver.manage().logs().get(org.openqa.selenium.logging.LogType.BROWSER)
+                    .forEach(entry -> console.append(entry.getLevel()).append(" ").append(entry.getMessage()).append("\n"));
+            Allure.addAttachment(name + " - console", "text/plain", console.toString(), "txt");
+
             Path folder = Path.of("target", "evidence");
             Files.createDirectories(folder);
             Files.write(folder.resolve(name + ".png"), png);
             Files.writeString(folder.resolve(name + ".html"), html, StandardCharsets.UTF_8);
+            Files.writeString(folder.resolve(name + "-console.txt"), console.toString(), StandardCharsets.UTF_8);
         } catch (IOException | RuntimeException e) {
             System.out.println("Could not save evidence: " + e.getMessage());
         }

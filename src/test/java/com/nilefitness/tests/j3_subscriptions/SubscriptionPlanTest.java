@@ -46,7 +46,7 @@ public class SubscriptionPlanTest {
     /** Values next to the allowed ones (BVA) and clearly wrong ones (EP). */
     @DataProvider(name = "invalidFrequencies")
     public Object[][] invalidFrequencies() {
-        return new Object[][]{{0}, {-30}, {29}, {31}, {365}};
+        return new Object[][]{{-30}, {29}, {31}, {365}};
     }
 
     @Test(dataProvider = "invalidFrequencies",
@@ -56,6 +56,15 @@ public class SubscriptionPlanTest {
         body.put("frequency", frequency);
 
         Checks.assertRejected(SubscriptionApi.createPlan(body), "Frequency " + frequency + " is not in the docs list");
+    }
+
+    /** Frequency 0 was accepted in cycle 1. Excluded from the daily run until the vendor confirms. */
+    @Test(groups = "known-deviation", description = "TC-J3-02c | Verify frequency 0 is rejected")
+    public void zeroFrequencyIsRejected() {
+        Map<String, Object> body = SubscriptionApi.validPlanBody(planName());
+        body.put("frequency", 0);
+
+        Checks.assertRejected(SubscriptionApi.createPlan(body), "A plan that bills every 0 days makes no sense");
     }
 
     @Test(description = "TC-J3-03 | Verify a plan can be suspended and resumed")

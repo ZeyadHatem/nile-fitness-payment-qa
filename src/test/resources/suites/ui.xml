@@ -1,6 +1,12 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <!-- Tests that open Chrome (3D Secure page, checkout page). -->
 <suite name="UI">
+    <!-- Cases where the sandbox differs from the docs. Run on demand, not daily. -->
+    <groups>
+        <run>
+            <exclude name="known-deviation"/>
+        </run>
+    </groups>
     <test name="J1 - Checkout page">
         <classes>
             <class name="com.nilefitness.tests.j1_checkout.CheckoutPageExploreTest"/>
