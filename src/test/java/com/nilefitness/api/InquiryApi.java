@@ -28,6 +28,23 @@ public class InquiryApi extends BaseApi {
                 .post("/api/ecommerce/orders/transaction_inquiry");
     }
 
+    /**
+     * Same as byOrderId, but asks again every 3 seconds (up to maxSeconds) while Paymob answers
+     * 404 "Order Not Found". Observed: for a just-paid order this can happen for a short time.
+     */
+    public static Response byOrderIdWhenAvailable(Object orderId, int maxSeconds) {
+        Response response = byOrderId(orderId);
+        for (int waited = 0; waited < maxSeconds && response.statusCode() == 404; waited += 3) {
+            try {
+                Thread.sleep(3000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            response = byOrderId(orderId);
+        }
+        return response;
+    }
+
     public static Response byMerchantOrderId(String merchantOrderId) {
         Map<String, Object> body = new HashMap<>();
         body.put("auth_token", AuthApi.getToken());

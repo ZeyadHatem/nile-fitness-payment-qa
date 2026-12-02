@@ -79,7 +79,7 @@ public class SharedVerificationTest {
     public void inquiryByOrderIdReturnsSameTransaction() {
         Object orderId = PaymentApi.orderIdOf(payment);
 
-        Response inquiry = InquiryApi.byOrderId(orderId);
+        Response inquiry = InquiryApi.byOrderIdWhenAvailable(orderId, 30);
 
         Assert.assertEquals(inquiry.statusCode(), 200);
         Assert.assertEquals(inquiry.jsonPath().getString("id"), payment.jsonPath().getString("id"));

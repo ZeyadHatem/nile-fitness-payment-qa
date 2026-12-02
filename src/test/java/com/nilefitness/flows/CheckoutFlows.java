@@ -46,7 +46,7 @@ public class CheckoutFlows {
         }
         result.orderId = intention.jsonPath().get("intention_order_id");
 
-        Response last = InquiryApi.byOrderId(result.orderId);
+        Response last = InquiryApi.byOrderIdWhenAvailable(result.orderId, 30);
         result.transaction = CardFlows.waitUntilNotPending(last.jsonPath().get("id"), 60);
         return result;
     }

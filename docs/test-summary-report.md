@@ -51,6 +51,7 @@ found in the one before. Cycle 4 is the baseline that now runs every day.
 - The Card Token Inquiry answers `404 "No card tokens found for this order"` when the member did not tick "save card".
 - The 3DS page refuses headless Chrome (403) but works in a normal Chrome window.
 - Right after 3DS, the Transaction Inquiry API can answer HTTP 500 for a few seconds. This made one run flaky when two runs overlapped; the polling helper now treats it as "not ready yet", and runs no longer overlap.
+- Inquiry by order ID can answer 404 "Order Not Found" for a short time after a payment. The tests now ask again for up to 30 seconds before failing.
 
 ## 7. Recommendations for the merchant (Nile Fitness)
 1. Never trust a callback or a redirect before verifying its HMAC. The tampering tests show a single changed field breaks it.
