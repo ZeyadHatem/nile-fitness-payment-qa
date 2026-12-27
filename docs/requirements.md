@@ -88,5 +88,5 @@ Docs base: `https://developers.paymob.com/paymob-docs/`
 Requirements marked **(assumption)** are not written explicitly in the docs. They describe what any
 correct payment system should do, and are confirmed or corrected by the actual test results.
 
-**Known deviation**: the sandbox behaved differently from the docs. Kept out of the daily run until the vendor confirms.
+**Known deviation**: the sandbox behaved differently from the docs. Kept out of the main suite until the vendor confirms.
 **Manual check**: cannot be verified from CI, checked by hand.

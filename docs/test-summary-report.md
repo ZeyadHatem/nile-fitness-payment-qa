@@ -3,7 +3,7 @@
 ## 1. Overview
 Automated acceptance testing of the Nile Fitness payment integration on Paymob Egypt **Test mode**.
 Four test cycles were run on GitHub Actions on 2 December 2026. Each cycle fixed the problems
-found in the one before. Cycle 4 is the baseline that now runs every day.
+found in the one before. Cycle 4 is the baseline.
 
 ## 2. Execution summary (cycle 4)
 
@@ -13,7 +13,7 @@ found in the one before. Cycle 4 is the baseline that now runs every day.
 | Passed | 96 |
 | Failed | 0 |
 | Blocked / skipped | 0 |
-| Kept out of the daily run | 4 (see section 5) |
+| Kept out of the main suite | 4 (see section 5) |
 | Run time | about 6 minutes (API and UI jobs run in parallel) |
 
 ## 3. Results by journey
@@ -38,7 +38,7 @@ found in the one before. Cycle 4 is the baseline that now runs every day.
 | 3 | 3 failed, 0 skipped | A one-time setup now saves a test card through the real checkout page, so all MOTO, refund and security tests run. Fixed reading the order ID from the flat Pay response. |
 | 4 | **All passed** | Shared webhook.site inbox per run; clearer handling of "no card token" (404). |
 
-## 5. Not in the daily run
+## 5. Not in the main suite
 
 | Group | Count | Reason |
 |-------|------:|--------|

@@ -1,6 +1,5 @@
 # Nile Fitness – Payment QA · Test Automation
 
-![Payment tests](https://github.com/ZeyadHatem/nile-fitness-payment-qa/actions/workflows/tests.yml/badge.svg)
 ![Java](https://img.shields.io/badge/Java_21-ED8B00?logo=openjdk&logoColor=white)
 ![REST Assured](https://img.shields.io/badge/REST_Assured-5A9E3B)
 ![Selenium](https://img.shields.io/badge/Selenium-43B02A?logo=selenium&logoColor=white)
@@ -11,7 +10,7 @@
 End-to-end quality assurance of a **Paymob Egypt** payment integration for **Nile Fitness**, a fictional gym.
 Before the gym goes live, this project checks that every way it takes money works correctly and safely:
 API tests, UI tests on the 3D Secure page, callback signature (HMAC) checks and security tests,
-running automatically on GitHub Actions every day.
+set up to run on GitHub Actions.
 
 > This is merchant-side **integration acceptance testing** in Paymob's public **Test mode** (sandbox),
 > based only on the public docs at [developers.paymob.com](https://developers.paymob.com).
@@ -25,9 +24,9 @@ https://github.com/user-attachments/assets/3b982774-743c-44aa-afda-fc8771f5b3ef
 
 *5:37 · How the project works: journeys, HMAC verification, API and UI tests, security tests, CI and results.*
 
-## Latest results
+## Test coverage
 
-**96 automated test cases, all passing** on the daily GitHub Actions run (API and UI jobs in parallel, about 6 minutes).
+**96 automated test cases** covering API, UI and security (API and UI jobs in parallel, about 6 minutes).
 Details, the four test cycles and observed behaviours are in the [test summary report](docs/test-summary-report.md).
 
 ## The six payment journeys
@@ -69,7 +68,7 @@ Every journey ends in the **shared verification layer**:
 | API testing | REST Assured |
 | UI testing | Selenium WebDriver 4, Page Object Model (Checkout page, 3DS page) |
 | Reporting | Allure (every request and response attached, secrets masked) |
-| CI | GitHub Actions: on push, on demand, and daily |
+| CI | GitHub Actions: on push and on demand |
 | Security in CI | Gitleaks secret scan + a check that blocks any report containing a key |
 
 ## Test design techniques used

@@ -28,7 +28,7 @@ callbacks is played by a webhook.site inbox.
 - Completing a kiosk cash payment (in Test mode the callback is simulated by Paymob, not by the merchant)
 
 ## 5. Test types
-Functional, negative, API, UI, security, regression (the daily CI run).
+Functional, negative, API, UI, security, regression (the CI run).
 
 ## 6. Test design techniques
 Equivalence Partitioning, Boundary Value Analysis, Decision Table, State Transition,
@@ -46,7 +46,7 @@ Allure, webhook.site, GitHub Actions, Gitleaks.
 ## 9. Exit criteria
 - All planned test cases executed.
 - Every High priority defect is fixed or documented with a workaround.
-- The last scheduled CI run is green.
+- The final CI run of the cycle is green.
 
 ## 10. Risks
 
