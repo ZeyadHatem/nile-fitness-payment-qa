@@ -7,7 +7,7 @@
 ![Allure](https://img.shields.io/badge/Allure_Report-7B42BC)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
 
-End-to-end quality assurance of a **Paymob Egypt** payment integration for **Nile Fitness**, a fictional gym.
+End-to-end testing of a **Paymob** payment integration for a gym scenario, **Nile Fitness**, on Paymob's public test mode.
 Before the gym goes live, this project checks that every way it takes money works correctly and safely:
 API tests, UI tests on the 3D Secure page, callback signature (HMAC) checks and security tests,
 set up to run on GitHub Actions.
