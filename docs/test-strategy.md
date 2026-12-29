@@ -35,7 +35,7 @@ Equivalence Partitioning, Boundary Value Analysis, Decision Table, State Transit
 Error Guessing. See the README for one example of each.
 
 ## 7. Environment and tools
-Paymob Test mode, Java 21, Maven, TestNG, REST Assured, Selenium (headless Chrome),
+Paymob Test mode, Java 21, Maven, TestNG, REST Assured, Selenium (Chrome on a virtual screen, because the 3DS page refuses headless mode),
 Allure, webhook.site, GitHub Actions, Gitleaks.
 
 ## 8. Entry criteria
